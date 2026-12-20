@@ -12,6 +12,16 @@ if not ALLOWED_HOSTS:
         "ALLOWED_HOSTS must be configured in production"
     )
 
+# Require PostgreSQL in production
+if (
+    not os.getenv("DATABASE_URL")
+    or DATABASES["default"]["ENGINE"]
+    != "django.db.backends.postgresql"
+):
+    raise ImproperlyConfigured(
+        "A PostgreSQL DATABASE_URL is required in production"
+    )
+
 # HTTPS security
 SECURE_SSL_REDIRECT = True
 

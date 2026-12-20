@@ -45,3 +45,57 @@ Production settings read configuration from externally supplied environment vari
 ### Testing
 
 Run the Django automated test suite from the directory containing `manage.py` using `python manage.py test`.
+
+## Database and Docker
+
+Tweet_App uses PostgreSQL 17 as its primary relational database.
+
+The local PostgreSQL instance runs in a Docker container,
+with a named volume for persistent data storage.
+
+### Start PostgreSQL
+
+```bash
+docker compose up -d db
+```
+
+### Configure the database
+
+Copy `.env.example` to `.env` and configure your own
+secret key and PostgreSQL password.
+
+Set DATABASE_URL using the following format:
+
+postgresql://USERNAME:PASSWORD@127.0.0.1:5432/DATABASE_NAME
+
+Never commit actual credentials to source control.
+
+### Initialize the database
+
+```bash
+cd TweetHQ
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+### Run automated tests
+
+```bash
+python manage.py test
+```
+
+### Stop PostgreSQL
+
+```bash
+docker compose down
+```
+
+Database records persist across container recreation.
+Do not use `docker compose down -v` unless you intend
+to delete the database volume.
+
+### Database configuration
+
+- Development: PostgreSQL with an optional SQLite fallback.
+- Production: PostgreSQL is mandatory.
+- Future cloud deployment: Amazon RDS for PostgreSQL.
