@@ -1,0 +1,29 @@
+# Version control
+.git
+.gitignore
+
+# Virtual environments
+.venv
+.venv-*
+venv
+
+# Python cache
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+
+# Local databases
+**/*.sqlite3
+
+# Uploaded media and generated static files
+TweetHQ/media/
+TweetHQ/staticfiles/
+
+# IDE and OS files
+.idea/
+.vscode/
+**/.DS_Store

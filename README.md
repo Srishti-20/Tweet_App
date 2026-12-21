@@ -99,3 +99,69 @@ to delete the database volume.
 - Development: PostgreSQL with an optional SQLite fallback.
 - Production: PostgreSQL is mandatory.
 - Future cloud deployment: Amazon RDS for PostgreSQL.
+
+## Run Tweet_App with Docker
+
+### Prerequisites
+
+- Docker
+- Docker Compose
+
+### Configure environment variables
+
+Copy `.env.example` to `.env` and configure your
+Django secret key and PostgreSQL password.
+
+### Build and start the application
+
+```bash
+PYTHON_VERSION="$(cat .python-version)" docker compose up --build -d
+```
+
+### Apply database migrations
+
+```bash
+docker compose exec web python manage.py migrate
+```
+
+### Create an administrator account (first-time setup)
+
+```bash
+docker compose exec web python manage.py createsuperuser
+```
+
+Open http://127.0.0.1:8000/ in your browser.
+
+### Run automated tests
+
+```bash
+docker compose exec web python manage.py test
+```
+
+### View application logs
+
+```bash
+docker compose logs -f web
+```
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+Database records are preserved in a named Docker volume.
+Uploaded images are preserved through a local bind mount.
+
+### Container Architecture
+
+- Django: Python 3.12 and Django 5.2 LTS
+- PostgreSQL: PostgreSQL 17
+- Production server: Gunicorn with threaded workers
+- Static file management: WhiteNoise
+- Networking: Internal Docker Compose network
+- Database readiness: PostgreSQL health checks
+
+The same Django image supports different environments:
+Docker Compose overrides the default Gunicorn command
+with Django's development server for local development.
