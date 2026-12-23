@@ -11,7 +11,17 @@ Account
     <p><strong>Password:</strong> ********</p>
     <p><strong>Number of Tweets:</strong> {{ tweets_count }}</p>
 
-    <button id="toggleAccountDetails" class="btn btn-secondary mt-3">Change Account Details</button>
+    <div class="text-center">
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+    
+            <button type="submit" class="btn btn-danger">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <button id="toggleAccountDetails" class="btn btn-secondary">Change Account Details</button>
     <div id="accountDetailsForms" style="display: none;">
         <h3>Change Username</h3>
         <form method="POST">
@@ -31,7 +41,7 @@ Account
         </form>
     </div>
 
-    <a href="{% url 'tweet_list' %}" class="btn btn-primary mt-3">Back to Tweets</a>
+    <a href="{% url 'tweet_list' %}" class="btn btn-primary">Back to Tweets</a>
 </div>
 
 {% if messages %}

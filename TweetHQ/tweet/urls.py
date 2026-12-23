@@ -1,14 +1,17 @@
 from django.urls import path
-from . import views
+from .views import pages, tweets, accounts, search_api
 
 urlpatterns = [
-    path('', views.tweet_list, name='tweet_list'),
-    path('about/', views.about, name='about'),
-    path('contact/', views.contact, name='contact'),
-    path('create', views.tweet_create, name='tweet_create'),
-    path('<int:tweet_id>/edit/', views.tweet_edit, name='tweet_edit'),
-    path('<int:tweet_id>/delete/', views.tweet_delete, name='tweet_delete'),
-    path('register/', views.register, name='register'),
-    path('search/', views.tweet_search, name='tweet_search'),
-    path('account/', views.account_view, name='account'),
+    path('', tweets.tweet_list, name='tweet_list'),
+    path('about/', pages.about, name='about'),
+    path('contact/', pages.contact, name='contact'),
+
+    path('create', tweets.tweet_create, name='tweet_create'),
+    path('<int:tweet_id>/edit/', tweets.tweet_edit, name='tweet_edit'),
+    path('<int:tweet_id>/delete/', tweets.tweet_delete, name='tweet_delete'),
+    path('<int:tweet_id>/', tweets.tweet_detail, name='tweet_detail'),
+    path('api/search/', search_api.search_tweets, name='tweet_search_api'),
+
+    path('register/', accounts.register, name='register'),
+    path('account/', accounts.account_view, name='account'),
 ]

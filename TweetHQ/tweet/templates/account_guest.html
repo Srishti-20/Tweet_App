@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Account{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto p-4 text-center"
+         style="max-width: 400px;">
+
+        <h2 class="mb-3">Your Account</h2>
+
+        <p>Login or register to start sharing tweets.</p>
+
+        <a href="{% url 'login' %}"
+           class="btn btn-primary mb-3">
+            Login
+        </a>
+
+        <a href="{% url 'register' %}"
+           class="btn btn-outline-primary">
+            Register
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -7,7 +7,6 @@ Tweet App
 <h1 class = "text-center mx-2 my-2">
     Welcome to the Tweet App
 </h1>
-<a class = "btn btn-primary mx-2 my-2" href="{% url 'tweet_create' %}">Create a Tweet</a>
 
 <div class="container row gap-0">
     {% for tweet in tweets  %}
@@ -30,4 +29,5 @@ Tweet App
         </div>
       </div>
     {% endfor %}
+    {% include "includes/pagination.html" %}
 {% endblock content %}

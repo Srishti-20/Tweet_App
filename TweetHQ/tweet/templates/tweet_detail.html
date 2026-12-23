@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweet Details{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto" style="max-width: 600px;">
+
+        {% if tweet.photo %}
+            <img src="{{ tweet.photo.url }}"
+                 class="card-img-top"
+                 alt="Tweet image">
+        {% endif %}
+
+        <div class="card-body">
+            <h5 class="card-title">
+                @{{ tweet.user.username }}
+            </h5>
+
+            <p class="card-text">{{ tweet.text }}</p>
+
+            <small class="text-muted">
+                {{ tweet.created_at|date:"d-m-Y H:i" }}
+            </small>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'tweet_list' %}"
+           class="btn btn-secondary">
+            Back to tweets
+        </a>
+    </div>
+</div>
+{% endblock %}
