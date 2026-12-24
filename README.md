@@ -203,3 +203,16 @@ Delete eligible orphaned images after backing up media and stopping application 
 ```bash
 docker compose run --rm web python manage.py cleanup_orphaned_media --delete
 ```
+### Logging and Observability
+
+- Structured JSON logging with UTC timestamps.
+- Transaction-aware tweet lifecycle event logging.
+- Request correlation IDs using Python ContextVar.
+- X-Request-ID HTTP response headers.
+- Request latency monitoring using perf_counter.
+- Configurable slow-request threshold of 500 ms.
+- Centralized Django exception logging.
+- Structured exception types and stack frames.
+- Protection against exposing raw exception messages
+  in structured error logs.
+- Docker-compatible standard output logging.

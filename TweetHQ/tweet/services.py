@@ -2,6 +2,31 @@ from .models import Tweet
 from .validators import validate_photo_content
 from django.db import transaction
 from .media import schedule_photo_cleanup
+import logging
+from TweetHQ.request_context import get_request_id
+
+logger = logging.getLogger(__name__)
+
+
+def _log_tweet_event(*, action, tweet_id, using):
+    request_id = get_request_id()
+
+    def log_event():
+        logger.info(
+            "Tweet %s",
+            action,
+            extra={
+                "event": f"tweet.{action}",
+                "tweet_id": tweet_id,
+                "request_id": request_id,
+            },
+        )
+
+    transaction.on_commit(
+        log_event,
+        using=using,
+        robust=True,
+    )
 
 def create_tweet(*, user, text, photo=None):
     validate_photo_content(photo)
@@ -14,6 +39,12 @@ def create_tweet(*, user, text, photo=None):
 
     tweet.full_clean()
     tweet.save()
+
+    _log_tweet_event(
+        action="created",
+        tweet_id=tweet.pk,
+        using=tweet._state.db,
+    )
 
     return tweet
 
@@ -46,12 +77,24 @@ def update_tweet(*, user, tweet_id, text, photo=_UNSET):
             using=tweet._state.db,
         )
 
+    _log_tweet_event(
+        action="updated",
+        tweet_id=tweet.pk,
+        using=tweet._state.db,
+    )
+
     return tweet
 
 def delete_tweet(*, user, tweet_id):
-    tweet = Tweet.objects.get(
-        pk=tweet_id,
-        user=user
-    )
+    tweet = Tweet.objects.get(pk=tweet_id, user=user)
+
+    deleted_id = tweet.pk
+    database = tweet._state.db
 
     tweet.delete()
+
+    _log_tweet_event(
+        action="deleted",
+        tweet_id=deleted_id,
+        using=database,
+    )
