@@ -9,4 +9,5 @@ urlpatterns = [
     path('tweet/', include('tweet.urls')),
     path('accounts/', include('django.contrib.auth.urls')),
     path('', pages.homepage, name='homepage'),
+    path("api/v1/", include("tweet.api.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

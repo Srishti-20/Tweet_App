@@ -52,7 +52,13 @@ _UNSET = object()
 
 
 @transaction.atomic
-def update_tweet(*, user, tweet_id, text, photo=_UNSET):
+def update_tweet(
+    *,
+    user,
+    tweet_id,
+    text=_UNSET,
+    photo=_UNSET,
+):
     tweet = Tweet.objects.select_for_update().get(
         pk=tweet_id,
         user=user,
@@ -61,7 +67,8 @@ def update_tweet(*, user, tweet_id, text, photo=_UNSET):
     old_photo_name = tweet.photo.name
     storage = tweet.photo.storage
 
-    tweet.text = text
+    if text is not _UNSET:
+        tweet.text = text
 
     if photo is not _UNSET:
         validate_photo_content(photo)
@@ -85,8 +92,12 @@ def update_tweet(*, user, tweet_id, text, photo=_UNSET):
 
     return tweet
 
+@transaction.atomic
 def delete_tweet(*, user, tweet_id):
-    tweet = Tweet.objects.get(pk=tweet_id, user=user)
+    tweet = Tweet.objects.select_for_update().get(
+        pk=tweet_id,
+        user=user,
+    )
 
     deleted_id = tweet.pk
     database = tweet._state.db

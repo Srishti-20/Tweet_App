@@ -216,3 +216,70 @@ docker compose run --rm web python manage.py cleanup_orphaned_media --delete
 - Protection against exposing raw exception messages
   in structured error logs.
 - Docker-compatible standard output logging.
+
+
+## REST API
+
+The backend uses Django REST Framework 3.18.3 with versioned
+API endpoints, preparing the application for a React and
+TypeScript frontend.
+
+### Tweet Endpoints
+
+| Method | Endpoint | Permission | Success Status |
+|--------|----------|------------|----------------|
+| GET | /api/v1/tweets/ | Public | 200 |
+| GET | /api/v1/tweets/{id}/ | Public | 200 |
+| POST | /api/v1/tweets/ | Authenticated | 201 |
+| PATCH | /api/v1/tweets/{id}/ | Owner only | 200 |
+| DELETE | /api/v1/tweets/{id}/ | Owner only | 204 |
+
+### API Features
+
+- Separate API package and read/write serializers.
+- Versioned and namespaced URL routing.
+- Session authentication with CSRF protection.
+- Object-level ownership authorization.
+- Paginated tweet listing with 20 tweets per page.
+- Optimized database queries and deterministic ordering.
+- Partial tweet updates using PATCH.
+- Multipart image uploads with content and size validation.
+- Transaction-aware image replacement and deletion.
+- Database row locking for service-layer updates and deletions.
+- Structured logging and request correlation IDs.
+- Reusable business logic through the service layer.
+
+### API Usage
+
+Base URL:
+
+http://127.0.0.1:8000/api/v1/
+
+Retrieve public tweets:
+
+```bash
+curl -H "Accept: application/json" \
+  http://127.0.0.1:8000/api/v1/tweets/
+```
+
+Retrieve the second page:
+
+```bash
+curl -H "Accept: application/json" \
+  "http://127.0.0.1:8000/api/v1/tweets/?page=2"
+```
+
+Authenticated write operations require a valid Django session
+and CSRF token.
+
+### Automated Testing
+
+The application currently has 130 passing automated tests,
+covering models, services, queries, authentication, permissions,
+REST APIs, pagination, image management and structured logging.
+
+Run the complete test suite:
+
+```bash
+docker compose run --rm web python manage.py test
+```
