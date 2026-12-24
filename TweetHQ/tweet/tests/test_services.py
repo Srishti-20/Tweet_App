@@ -148,3 +148,12 @@ class TweetServiceTests(TestCase):
         self.assertTrue(
             Tweet.objects.filter(pk=tweet.pk).exists()
         )
+        
+    def test_create_tweet_rejects_whitespace_only_text(self):
+        with self.assertRaises(ValidationError):
+            create_tweet(
+                user=self.user,
+                text="   "
+            )
+
+        self.assertEqual(Tweet.objects.count(), 0)

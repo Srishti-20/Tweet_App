@@ -165,3 +165,41 @@ Uploaded images are preserved through a local bind mount.
 The same Django image supports different environments:
 Docker Compose overrides the default Gunicorn command
 with Django's development server for local development.
+
+### Search Performance Evaluation
+
+- Benchmarked PostgreSQL search with 50,000 synthetic tweets
+  and 100 users.
+- Evaluated GIN trigram indexing, UNION ALL, bounded UNION
+  ALL, and adaptive hybrid queries.
+- Verified result correctness across different search workloads.
+- Retained the original ORM search because alternative strategies
+  introduced performance regressions for certain workloads.
+- Experimental indexes remain isolated in the benchmark database.
+
+
+### Media Management
+
+- Image upload size limited to 5 MiB.
+- JPEG, PNG and WebP content and extension validation.
+- Maximum image dimension of 4096 pixels.
+- Maximum image resolution of 16 million pixels.
+- Transaction-aware image cleanup on tweet deletion.
+- Automatic cleanup of replaced or removed images through the service layer.
+- Protection against deletion of shared image files.
+- Orphaned media detection with dry-run support.
+- 24-hour grace period for recently uploaded files.
+
+#### Media Maintenance Commands
+
+Detect orphaned images:
+
+```bash
+docker compose run --rm web python manage.py cleanup_orphaned_media
+```
+
+Delete eligible orphaned images after backing up media and stopping application writes:
+
+```bash
+docker compose run --rm web python manage.py cleanup_orphaned_media --delete
+```

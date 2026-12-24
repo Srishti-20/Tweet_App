@@ -2,11 +2,24 @@ from django import forms
 from .models import Tweet
 from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
 from django.contrib.auth.models import User
+from .validators import validate_photo_content
+
+class TweetPhotoField(forms.ImageField):
+
+    def to_python(self, data):
+        validate_photo_content(data)
+        return super().to_python(data)
 
 class TweetForm(forms.ModelForm):
+
+    photo = TweetPhotoField(
+        required=False,
+        max_length=Tweet._meta.get_field("photo").max_length
+    )
+
     class Meta:
         model = Tweet
-        fields = ['text', 'photo']
+        fields = ["text", "photo"]
 
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField()
