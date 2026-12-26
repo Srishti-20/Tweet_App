@@ -274,7 +274,7 @@ and CSRF token.
 
 ### Automated Testing
 
-The application currently has 130 passing automated tests,
+The application currently has 180 passing automated tests,
 covering models, services, queries, authentication, permissions,
 REST APIs, pagination, image management and structured logging.
 
@@ -283,3 +283,27 @@ Run the complete test suite:
 ```bash
 docker compose run --rm web python manage.py test
 ```
+### Authentication and Account Management APIs
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /api/v1/auth/csrf/ | Public |
+| POST | /api/v1/auth/login/ | Public |
+| POST | /api/v1/auth/logout/ | Authenticated |
+| POST | /api/v1/auth/register/ | Guest only |
+| GET | /api/v1/auth/me/ | Authenticated |
+| PATCH | /api/v1/auth/username/ | Authenticated |
+| POST | /api/v1/auth/password/ | Authenticated |
+
+### Authentication and Security Features
+
+- Database-backed session authentication.
+- Explicit CSRF protection for login and registration.
+- CSRF secret rotation upon authentication.
+- Server-side session invalidation upon logout.
+- Secure password hashing and password validation.
+- Authenticated account details and username updates.
+- Password change with current-session preservation.
+- Session key rotation and invalidation of other authenticated sessions.
+- Generic invalid-credentials responses.
+- Cache protection for account and authentication responses.

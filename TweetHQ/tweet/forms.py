@@ -30,7 +30,20 @@ class UserRegistrationForm(UserCreationForm):
 class UsernameChangeForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['username']
+        fields = ["username"]
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+
+        if User.objects.filter(
+            username__iexact=username
+        ).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError(
+                "This username is already in use.",
+                code="unique",
+            )
+
+        return username
 
 class CustomPasswordChangeForm(PasswordChangeForm):
     class Meta:
